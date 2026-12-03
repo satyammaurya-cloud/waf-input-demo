@@ -7,9 +7,37 @@ app.config["MAX_CONTENT_LENGTH"] = 16 * 1024
 @app.route("/")
 def home():
     return """
-    <h1>WAF Input Testing Demo</h1>
-    <p>Test normal input, XSS-like strings, and SQL injection-like strings.</p>
-    <p><a href="/waf-test">Open WAF Test Form</a></p>
+    <!DOCTYPE html>
+    <html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>WAF Input Testing Demo</title>
+        <style>
+            body {
+                font-family: 'Segoe UI', Arial, sans-serif;
+                max-width: 700px;
+                margin: 40px auto;
+                padding: 28px;
+                background: #f1f5f9;
+                color: #0f172a;
+            }
+            a {
+                color: #0078d4;
+                font-weight: 600;
+                text-decoration: none;
+            }
+            a:hover {
+                text-decoration: underline;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>WAF Input Testing Demo</h1>
+        <p>Test normal input, XSS-like strings, and SQL injection-like strings.</p>
+        <p><a href="/waf-test">Open WAF Test Form &rarr;</a></p>
+    </body>
+    </html>
     """
 
 WAF_PAGE = """
@@ -25,31 +53,36 @@ WAF_PAGE = """
             max-width: 700px;
             margin: 40px auto;
             padding: 28px;
-            background: #0f172a;
-            color: #f8fafc;
+            background: #f1f5f9;
+            color: #0f172a;
         }
         p, li {
-            color: #cbd5e1;
+            color: #334155;
+        }
+        label {
+            font-weight: 600;
+            color: #0f172a;
         }
         input, textarea {
             width: 100%;
             box-sizing: border-box;
             padding: 12px;
             margin: 8px 0 18px;
-            background: #1e293b;
-            color: #f8fafc;
-            border: 1px solid #334155;
+            background: #ffffff;
+            color: #0f172a;
+            border: 1px solid #cbd5e1;
             border-radius: 6px;
         }
         input:focus, textarea:focus {
             outline: none;
-            border-color: #3b82f6;
+            border-color: #0078d4;
+            box-shadow: 0 0 0 3px rgba(0, 120, 212, 0.15);
         }
         button {
             width: 100%;
             padding: 12px;
             margin: 8px 0 18px;
-            background: #3b82f6;
+            background: #0078d4;
             color: #ffffff;
             font-weight: bold;
             border: none;
@@ -57,20 +90,22 @@ WAF_PAGE = """
             cursor: pointer;
         }
         button:hover {
-            background: #2563eb;
+            background: #106ebe;
         }
         .result {
-            background: #1e293b;
-            border-left: 4px solid #22c55e;
+            background: #ffffff;
+            border-left: 4px solid #16a34a;
             padding: 15px;
             border-radius: 6px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
             overflow-wrap: anywhere;
         }
         pre {
-            background: #0f172a;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
             padding: 10px;
             border-radius: 4px;
-            color: #f8fafc;
+            color: #0f172a;
             overflow-x: auto;
         }
     </style>
