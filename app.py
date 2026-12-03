@@ -21,23 +21,57 @@ WAF_PAGE = """
     <title>WAF Input Test</title>
     <style>
         body {
-            font-family: Arial, sans-serif;
+            font-family: 'Segoe UI', Arial, sans-serif;
             max-width: 700px;
             margin: 40px auto;
-            padding: 20px;
-            background: #101218;
-            color: white;
+            padding: 28px;
+            background: #0f172a;
+            color: #f8fafc;
         }
-        input, textarea, button {
+        p, li {
+            color: #cbd5e1;
+        }
+        input, textarea {
             width: 100%;
             box-sizing: border-box;
             padding: 12px;
             margin: 8px 0 18px;
+            background: #1e293b;
+            color: #f8fafc;
+            border: 1px solid #334155;
+            border-radius: 6px;
+        }
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #3b82f6;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0 18px;
+            background: #3b82f6;
+            color: #ffffff;
+            font-weight: bold;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #2563eb;
         }
         .result {
-            background: #FCEDEB;
+            background: #1e293b;
+            border-left: 4px solid #22c55e;
             padding: 15px;
+            border-radius: 6px;
             overflow-wrap: anywhere;
+        }
+        pre {
+            background: #0f172a;
+            padding: 10px;
+            border-radius: 4px;
+            color: #f8fafc;
+            overflow-x: auto;
         }
     </style>
 </head>
