@@ -35,7 +35,7 @@ WAF_PAGE = """
             margin: 8px 0 18px;
         }
         .result {
-            background: #20232c;
+            background: #FCEDEB;
             padding: 15px;
             overflow-wrap: anywhere;
         }
